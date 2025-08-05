@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Form Validator</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.0/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-12 col-lg-8">
+                <div class="form-container">
+                    <!-- Form Header -->
+                    <div class="form-header text-white p-4">
+                        <div class="row align-items-center">
+                            <div class="col">
+                                <h2 class="mb-1">
+                                    <i class="bi bi-person-plus-fill"></i> User Registration
+                                </h2>
+                                <p class="mb-0 opacity-75">Complete all steps to create your account</p>
+                            </div>
+                            <div class="col-auto">
+                                <!-- Progress Circle -->
+                                <div class="position-relative">
+                                    <svg class="progress-ring" width="60" height="60">
+                                        <circle class="progress-ring-circle" 
+                                                stroke="rgba(255,255,255,0.3)" 
+                                                stroke-width="4" 
+                                                fill="transparent" 
+                                                r="26" 
+                                                cx="30" 
+                                                cy="30"
+                                                stroke-dasharray="163.36" 
+                                                stroke-dashoffset="163.36" 
+                                                id="progressCircle"/>
+                                    </svg>
+                                    <div class="position-absolute top-50 start-50 translate-middle text-white fw-bold" id="progressText">0%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Form Steps Progress -->
+                    <div class="px-4 pt-4">
+                        <div class="row">
+                            <div class="col">
+                                <ul class="nav nav-pills nav-justified mb-4" id="formSteps">
+                                    <li class="nav-item">
+                                        <span class="nav-link active" id="step1-tab">
+                                            <i class="bi bi-person"></i> Personal Info
+                                        </span>
+                                    </li>
+                                    <li class="nav-item">
+                                        <span class="nav-link" id="step2-tab">
+                                            <i class="bi bi-envelope"></i> Account Details
+                                        </span>
+                                    </li>
+                                    <li class="nav-item">
+                                        <span class="nav-link" id="step3-tab">
+                                            <i class="bi bi-shield-check"></i> Security
+                                        </span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Form Content -->
+                    <form id="registrationForm" novalidate class="px-4 pb-4">
+                        <!-- Step 1: Personal Information -->
+                        <div class="form-step active" id="step1">
+                            <h4 class="mb-4">Personal Information</h4>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="firstName" class="form-label">First Name *</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="bi bi-person"></i></span>
+                                        <input type="text" class="form-control" id="firstName" required>
+                                        <span class="validation-icon"></span>
+                                    </div>
+                                    <div class="invalid-feedback"></div>
+                                </div>
+                                
+                                <div class="col-md-6 mb-3">
+                                    <label for="lastName" class="form-label">Last Name *</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="bi bi-person"></i></span>
+                                        <input type="text" class="form-control" id="lastName" required>
+                                        <span class="validation-icon"></span>
+                                    </div>
+                                    <div class="invalid-feedback"></div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="dateOfBirth" class="form-label">Date of Birth *</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-calendar"></i></span>
+                                    <input type="date" class="form-control" id="dateOfBirth" required>
+                                    <span class="validation-icon"></span>
+                                </div>
+                                <div class="invalid-feedback"></div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">Phone Number *</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-telephone"></i></span>
+                                    <input type="tel" class="form-control" id="phone" placeholder="+254 700-830-335" required>
+                                    <span class="validation-icon"></span>
+                                </div>
+                                <div class="invalid-feedback"></div>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Account Details -->
+                        <div class="form-step" id="step2">
+                            <h4 class="mb-4">Account Details</h4>
+                            
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email Address *</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                                    <input type="email" class="form-control" id="email" required>
+                                    <span class="validation-icon"></span>
+                                </div>
+                                <div class="invalid-feedback"></div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="confirmEmail" class="form-label">Confirm Email *</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-envelope-check"></i></span>
+                                    <input type="email" class="form-control" id="confirmEmail" required>
+                                    <span class="validation-icon"></span>
+                                </div>
+                                <div class="invalid-feedback"></div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="username" class="form-label">Username *</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-at"></i></span>
+                                    <input type="text" class="form-control" id="username" required>
+                                    <span class="validation-icon"></span>
+                                </div>
+                                <div class="invalid-feedback"></div>
+                                <div class="form-text">
+                                    <div class="field-requirement unmet" data-requirement="length">
+                                        <i class="bi bi-x-circle"></i> 3-20 characters long
+                                    </div>
+                                    <div class="field-requirement unmet" data-requirement="alphanumeric">
+                                        <i class="bi bi-x-circle"></i> Only letters, numbers, and underscores
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Security -->
+                        <div class="form-step" id="step3">
+                            <h4 class="mb-4">Security Settings</h4>
+                            
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Password *</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                                    <input type="password" class="form-control" id="password" required>
+                                    <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                    <span class="validation-icon"></span>
+                                </div>
+                                <div class="invalid-feedback"></div>
+                                
+                                <!-- Password Strength Meter -->
+                                <div class="mt-2">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <small class="text-muted">Password Strength:</small>
+                                        <small id="strengthText" class="text-muted">Weak</small>
+                                    </div>
+                                    <div class="progress" style="height: 6px;">
+                                        <div class="progress-bar" id="strengthMeter" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Password Requirements -->
+                                <div class="form-text mt-2">
+                                    <div class="field-requirement unmet" data-requirement="minLength">
+                                        <i class="bi bi-x-circle"></i> At least 8 characters
+                                    </div>
+                                    <div class="field-requirement unmet" data-requirement="uppercase">
+                                        <i class="bi bi-x-circle"></i> One uppercase letter
+                                    </div>
+                                    <div class="field-requirement unmet" data-requirement="lowercase">
+                                        <i class="bi bi-x-circle"></i> One lowercase letter
+                                    </div>
+                                    <div class="field-requirement unmet" data-requirement="number">
+                                        <i class="bi bi-x-circle"></i> One number
+                                    </div>
+                                    <div class="field-requirement unmet" data-requirement="special">
+                                        <i class="bi bi-x-circle"></i> One special character
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="confirmPassword" class="form-label">Confirm Password *</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                                    <input type="password" class="form-control" id="confirmPassword" required>
+                                    <span class="validation-icon"></span>
+                                </div>
+                                <div class="invalid-feedback"></div>
+                            </div>
+
+                            <div class="mb-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="agreeTerms" required>
+                                    <label class="form-check-label" for="agreeTerms">
+                                        I agree to the <a href="#" class="text-decoration-none">Terms of Service</a> and <a href="#" class="text-decoration-none">Privacy Policy</a> *
+                                    </label>
+                                    <div class="invalid-feedback"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form Navigation -->
+                        <div class="d-flex justify-content-between mt-4">
+                            <button type="button" class="btn btn-outline-secondary" id="prevBtn" style="display: none;">
+                                <i class="bi bi-arrow-left"></i> Previous
+                            </button>
+                            <button type="button" class="btn btn-primary" id="nextBtn">
+                                Next <i class="bi bi-arrow-right"></i>
+                            </button>
+                            <button type="submit" class="btn btn-success" id="submitBtn" style="display: none;">
+                                <i class="bi bi-check-circle"></i> Create Account
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title">
+                        <i class="bi bi-check-circle-fill"></i> Registration Successful!
+                    </h5>
+                </div>
+                <div class="modal-body text-center">
+                    <div class="mb-3">
+                        <i class="bi bi-person-check" style="font-size: 4rem; color: #198754;"></i>
+                    </div>
+                    <h4>Welcome aboard!</h4>
+                    <p>Your account has been created successfully. You can now log in with your credentials.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-success" data-bs-dismiss="modal">Continue</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    
+    <script src="index.js"></script>
+</body>
+</html>

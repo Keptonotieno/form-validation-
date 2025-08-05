@@ -1,0 +1,78 @@
+body {
+            background: linear-gradient(135deg, #3152e7 0%, #7921d1 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .form-container {
+            backdrop-filter: blur(10px);
+            background: hsla(0, 0%, 100%, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-header {
+            background: linear-gradient(45deg, #1a34a9, #810cf7);
+            border-radius: 15px 15px 0 0;
+        }
+        
+        .validation-icon {
+            font-size: 1.2em;
+            margin-left: 8px;
+        }
+        
+        .strength-meter {
+            height: 6px;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+        
+        .field-requirement {
+            font-size: 0.85em;
+            padding: 2px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .field-requirement.met {
+            color: #08b866;
+        }
+        
+        .field-requirement.unmet {
+            color: in#e31025;
+        }
+        
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+        
+        .progress-ring-circle {
+            transition: stroke-dashoffset 0.35s;
+            transform-origin: 50% 50%;
+        }
+        
+        .form-step {
+            display: none;
+        }
+        
+        .form-step.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .input-group-text {
+            background: #f8f9fa;
+            border-color: #dee2e6;
+        }
+        
+        .is-valid ~ .validation-icon {
+            color: #198754;
+        }
+        
+        .is-invalid ~ .validation-icon {
+            color: #dc3545;
+        }
